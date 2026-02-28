@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Math in jQuery</title>
+
+<!-- jQuery CDN -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+
+<style>
+
+body{
+    font-family: "Times New Roman", serif;
+    background-color: #dcdcdc;
+    padding: 20px;
+}
+
+.container{
+    background-color: #dcdcdc;
+}
+
+input, select{
+    width: 180px;
+    height: 24px;
+    font-family: "Times New Roman", serif;
+}
+
+button{
+    margin-top: 5px;
+    padding: 3px 10px;
+    font-family: "Times New Roman", serif;
+}
+
+#result{
+    display:none;
+    margin-top:5px;
+    font-size:18px;
+}
+
+hr{
+    margin:15px 0;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2><b>Math in jQuery</b></h2>
+
+<p><b>Activity 6</b></p>
+
+<hr>
+
+<label>First Number:</label>
+<input type="number" id="num1">
+
+<select id="operator">
+<option value="+">+</option>
+<option value="-">-</option>
+<option value="/">/</option>
+<option value="*">*</option>
+</select>
+
+<label>Second Number:</label>
+<input type="number" id="num2">
+
+<br>
+
+<button id="solveBtn">Solve</button>
+
+<p id="result">
+Result: <span id="answer"></span>
+</p>
+
+</div>
+
+<script>
+
+$(document).ready(function(){
+
+    // hide result when page loads
+    $("#result").hide();
+
+    $("#solveBtn").click(function(){
+
+        let num1 = parseFloat($("#num1").val());
+        let num2 = parseFloat($("#num2").val());
+        let op = $("#operator").val();
+
+        // check if empty
+        if(isNaN(num1) || isNaN(num2)){
+            $("#result").hide();
+            return;
+        }
+
+        let result;
+
+        if(op==="+") result = num1 + num2;
+        else if(op==="-") result = num1 - num2;
+        else if(op==="*") result = num1 * num2;
+        else if(op==="/") result = num1 / num2;
+
+        $("#answer").text(result);
+
+        // show result ONLY after solve clicked
+        $("#result").show();
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
